@@ -212,14 +212,14 @@
             <p>جميع طلبات العملاء تظهر هنا مرتبة: غير المكتملة أولاً، ثم المكتملة</p>
         </div>
 
-        <!-- Stats Bar -->
+        <!-- Stats Bar - استخدام عدادات بسيطة تعمل مع 0/1 و True/False -->
         <div class="stats-bar">
             <div class="stat-item">
-                <div class="stat-value">{{ orders|selectattr('is_completed', 'equalto', false)|list|length }}</div>
+                <div class="stat-value">{{ pending_count }}</div>
                 <div class="stat-label">قيد التنفيذ</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value">{{ orders|selectattr('is_completed', 'equalto', true)|list|length }}</div>
+                <div class="stat-value">{{ completed_count }}</div>
                 <div class="stat-label">مكتملة</div>
             </div>
             <div class="stat-item">

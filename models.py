@@ -33,12 +33,9 @@ def init_db():
     """Initialize database tables."""
     with db_connection() as conn:
         cursor = conn.cursor()
-        # Drop existing tables to ensure clean schema (dev only)
-        cursor.execute('DROP TABLE IF EXISTS location_pings')
-        cursor.execute('DROP TABLE IF EXISTS users')
 
         cursor.execute('''
-            CREATE TABLE users (
+            CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_id TEXT NOT NULL UNIQUE,
                 name TEXT NOT NULL,
@@ -51,7 +48,7 @@ def init_db():
             )
         ''')
         cursor.execute('''
-            CREATE TABLE location_pings (
+            CREATE TABLE IF NOT EXISTS location_pings (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_id TEXT NOT NULL,
                 latitude REAL NOT NULL,
@@ -62,9 +59,9 @@ def init_db():
                 FOREIGN KEY (user_id) REFERENCES users (user_id)
             )
         ''')
-        cursor.execute('CREATE INDEX idx_users_user_id ON users(user_id)')
-        cursor.execute('CREATE INDEX idx_location_pings_user_id ON location_pings(user_id)')
-        cursor.execute('CREATE INDEX idx_users_is_completed ON users(is_completed)')
+        cursor.execute('CREATE INDEX IF NOT EXISTS idx_users_user_id ON users(user_id)')
+        cursor.execute('CREATE INDEX IF NOT EXISTS idx_location_pings_user_id ON location_pings(user_id)')
+        cursor.execute('CREATE INDEX IF NOT EXISTS idx_users_is_completed ON users(is_completed)')
         conn.commit()
 
 
@@ -217,5 +214,4 @@ class LocationPing:
         }
 
 
-# Initialize database on import
-init_db()
+# init_db() is called from app.py create_app() to avoid re-initializing on every import
