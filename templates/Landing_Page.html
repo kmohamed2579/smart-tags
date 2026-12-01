@@ -3,57 +3,269 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الصفحة الرئيسية - احمي ممتلكاتك</title>
-    <!-- ربطنا نفس ملف الـ CSS اللي عملناه -->
+    <title>Smart Tags - احمي ممتلكاتك بذكاء</title>
+    <meta name="description" content="أذكى طريقة تحمي بيها موبايلك، لابتوبك، ومفاتيحك. ستيكرز وميداليات بـ QR Code ذكي بيوصلك باللي يلاقي حاجتك في ثواني.">
     <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+        .hero-section h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            line-height: 1.3;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--color-text), var(--color-accent-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-section p {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--color-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+        .how-it-works {
+            margin-bottom: 40px;
+        }
+        .how-it-works h2 {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .steps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+        .step-box {
+            flex: 1 1 200px;
+            max-width: 280px;
+            padding: 24px 20px;
+            text-align: center;
+            background: linear-gradient(145deg, #171b25, #14161c);
+            border: 1px solid #2d3545;
+            border-radius: 16px;
+            transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+        }
+        .step-box:hover {
+            border-color: rgba(91, 140, 255, 0.52);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(65, 111, 225, 0.08);
+            transform: translateY(-4px);
+        }
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .step-box p {
+            margin: 0;
+            color: var(--color-text);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .products-section {
+            margin-bottom: 40px;
+        }
+        .products-section h2 {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+        .product-card {
+            flex: 1 1 300px;
+            max-width: 380px;
+            padding: 24px;
+            background: linear-gradient(160deg, #17191d, #121315);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+        }
+        .product-card:hover {
+            border-color: rgba(91, 140, 255, 0.52);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), 0 0 26px rgba(65, 111, 225, 0.1);
+            transform: translateY(-6px);
+        }
+        .product-image {
+            aspect-ratio: 1;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent-bright);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(91, 140, 255, 0.11), transparent 70%),
+                #101215;
+            border: 1px dashed #3b465b;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-card h3 {
+            margin-bottom: 8px;
+            color: var(--color-text);
+            font-size: 1.2rem;
+        }
+        .product-card p {
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            color: var(--color-muted);
+        }
+        .product-card .btn {
+            width: 100%;
+        }
+        .trust-section {
+            text-align: center;
+            padding: 30px;
+            background: var(--color-surface-raised);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .trust-section h2 {
+            margin-bottom: 16px;
+        }
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--color-surface-soft);
+            border: 1px solid var(--color-border);
+            border-radius: 999px;
+            color: var(--color-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .trust-badge .icon {
+            color: var(--color-green);
+        }
+        .cta-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .cta-section .cta-btn {
+            font-size: 1.1rem;
+            padding: 18px 36px;
+        }
+
+        @media (max-width: 600px) {
+            .steps-grid {
+                flex-direction: column;
+            }
+            .step-box {
+                max-width: 100%;
+            }
+            .product-card {
+                flex-basis: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- استخدمنا class جديد عشان الصفحة دي هتبقى أعرض شوية -->
     <div class="landing-container">
-        
-        <!-- الجزء الأول: الترحيب والزرار الأساسي -->
+        <!-- Hero Section -->
         <div class="hero-section">
             <h1>حاجتك ضاعت؟ متقلقش، هترجعلك! 🔍</h1>
             <p>أذكى طريقة تحمي بيها موبايلك، لابتوبك، ومفاتيحك. ستيكرز وميداليات بـ QR Code ذكي بيوصلك باللي يلاقي حاجتك في ثواني، مع حماية كاملة لخصوصيتك وتنبيه بمكان الحاجة.</p>
-            
-            <!-- الزرار ده بينقل اليوزر لصفحة الفورم اللي اسمها onboarding.html -->
-            <a href="onboarding.html" class="btn cta-btn">اطلب الـ QR بتاعك دلوقتي 🚀</a>
+            <a href="/onboarding.html" class="btn cta-btn">اطلب الـ QR بتاعك دلوقتي 🚀</a>
         </div>
 
-        <!-- الجزء التاني: إزاي الفكرة بتشتغل -->
+        <!-- How It Works -->
         <div class="how-it-works">
             <h2>الفكرة بتشتغل إزاي؟</h2>
             <div class="steps-grid">
-                <div class="step-box">1️⃣ سجل بياناتك</div>
-                <div class="step-box">2️⃣ استلم الستيكر أو الميدالية</div>
-                <div class="step-box">3️⃣ الزقها على حاجتك</div>
-                <div class="step-box">4️⃣ لو ضاعت، المكتشف هيعمل سكان ويوصلك</div>
+                <div class="step-box">
+                    <div class="step-number">1</div>
+                    <p>سجل بياناتك في دقيقتين</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-number">2</div>
+                    <p>استلم الستيكر أو الميدالية</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-number">3</div>
+                    <p>الزقها على حاجتك</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-number">4</div>
+                    <p>لو ضاعت، المكتشف يعمل سكان ويوصلك</p>
+                </div>
             </div>
         </div>
 
-        <!-- الجزء التالت: المنتجات (صور الستيكرز والميداليات) -->
+        <!-- Products -->
         <div class="products-section">
-            <h2>أشكال منتجاتنا</h2>
+            <h2>أشكال منتجاتنا 🏷️</h2>
             <div class="products-grid">
-                
-                <!-- منتج 1 -->
+                <!-- Product 1 -->
                 <div class="product-card">
-                    <!-- المربع ده هتبدليه بصورة حقيقية للمنتج بتاعك بعدين -->
-                    <div class="img-placeholder">📱 [صورة ستيكر الموبايل هنا]</div>
+                    <div class="product-image">
+                        📱 [صورة ستيكر الموبايل هنا]
+                    </div>
                     <h3>ستيكر ووتربروف</h3>
-                    <p>ضد الخدش والماية، مثالي للموبايل واللابتوب.</p>
-                </div>
-                
-                <!-- منتج 2 -->
-                <div class="product-card">
-                    <div class="img-placeholder">🔑 [صورة ميدالية المفاتيح هنا]</div>
-                    <h3>ميدالية أكريليك شيك</h3>
-                    <p>متينة وعملية، لمفاتيح العربية أو شنطة الخروج.</p>
+                    <p>ضد الخدش والماية، مثالي للموبايل واللابتوب. يلصق بقوة ويبقى لسنين.</p>
+                    <a href="/onboarding.html" class="btn cta-btn">اطلـب ستيكر</a>
                 </div>
 
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        🔑 [صورة ميدالية المفاتيح هنا]
+                    </div>
+                    <h3>ميدالية أكريليك شيك</h3>
+                    <p>متينة وعملية، لمفاتيح العربية أو شنطة الخروج. خفيفة الوزن بتصميم أنيق.</p>
+                    <a href="/onboarding.html" class="btn cta-btn">اطلـب ميدالية</a>
+                </div>
             </div>
         </div>
 
+        <!-- Trust Badges -->
+        <div class="trust-section">
+            <h2>ليه تثق في Smart Tags؟</h2>
+            <p style="color: var(--color-muted); max-width: 600px; margin: 0 auto;">مصممين نحمي خصوصيتك ونخلي حاجتك ترجعلك بأمان</p>
+            <div class="trust-badges">
+                <div class="trust-badge"><span class="icon">🔒</span> خصوصية تامة - رقمك مش بيظهر</div>
+                <div class="trust-badge"><span class="icon">📍</span> تنبيه بالمكان لحظة بالسكان</div>
+                <div class="trust-badge"><span class="icon">💬</span> تواصل آمن عبر واتساب</div>
+                <div class="trust-badge"><span class="icon">⚡</span> يعمل فوراً - مفيش تطبيق</div>
+            </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="cta-section">
+            <a href="/onboarding.html" class="btn cta-btn">ابدأ دلوقتي واحمي حاجتك 🛡️</a>
+        </div>
     </div>
 </body>
 </html>

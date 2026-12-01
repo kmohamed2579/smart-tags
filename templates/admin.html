@@ -6,103 +6,276 @@
     <title>Admin Dashboard - Smart Tags</title>
     <link rel="stylesheet" href="/static/style.css">
     <style>
+        .admin-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
         .admin-header {
             text-align: center;
             margin-bottom: 40px;
+            padding: 20px;
+        }
+        .admin-header h1 {
+            color: var(--color-accent-bright);
+            margin-bottom: 8px;
+        }
+        .admin-header p {
+            color: var(--color-muted);
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            background: var(--color-surface-raised);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 16px 24px;
+            text-align: center;
+            min-width: 120px;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-accent-bright);
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--color-muted);
+            margin-top: 4px;
         }
         .orders-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
             justify-content: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            direction: ltr;
         }
         .order-card {
-            background-color: #1a1a2e;
-            border: 2px solid #3a3a5c;
-            border-radius: 15px;
-            padding: 20px;
+            background: linear-gradient(160deg, #17191d, #121315);
+            border: 1px solid var(--color-border);
+            border-radius: 18px;
+            padding: 24px;
             width: 340px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            text-align: left;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
         }
-        .order-card h3 {
-            color: #00f3ff;
-            margin-bottom: 15px;
-            border-bottom: 1px dashed #3a3a5c;
-            padding-bottom: 10px;
+        .order-card:hover {
+            border-color: rgba(91, 140, 255, 0.52);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32), 0 0 26px rgba(65, 111, 225, 0.1);
+            transform: translateY(-4px);
+        }
+        .order-card.completed {
+            opacity: 0.7;
+            border-color: var(--color-green);
+        }
+        .order-card.completed .order-header {
+            border-bottom-color: var(--color-green);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--color-border);
+        }
+        .order-header h3 {
+            color: var(--color-accent-bright);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .status-badge.pending {
+            background: rgba(243, 189, 98, 0.15);
+            color: var(--color-warning);
+            border: 1px solid rgba(243, 189, 98, 0.3);
+        }
+        .status-badge.completed {
+            background: rgba(53, 201, 154, 0.15);
+            color: var(--color-green);
+            border: 1px solid rgba(53, 201, 154, 0.3);
+        }
+        .order-info {
+            margin-bottom: 20px;
         }
         .order-info p {
-            color: #d1d1e0;
+            color: var(--color-muted);
             margin-bottom: 10px;
             font-size: 0.95rem;
         }
         .order-info span {
-            color: #ff2a75;
-            font-weight: bold;
+            color: var(--color-text);
+            font-weight: 600;
+        }
+        .order-info .wa-link {
+            color: var(--color-green);
+            text-decoration: none;
+        }
+        .order-info .wa-link:hover {
+            text-decoration: underline;
         }
         .admin-actions {
-            margin-top: 20px;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
-        .magic-wa-btn {
-            background: linear-gradient(45deg, #11998e, #38ef7d);
-            color: white;
-            text-align: center;
-            padding: 12px;
-            border-radius: 8px;
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
             text-decoration: none;
-            font-weight: bold;
-            font-size: 0.95rem;
+            transition: all var(--transition);
+            border: 1px solid transparent;
         }
-        .download-qr-btn {
-            background: #252542;
-            color: #00f3ff;
-            border: 1px solid #00f3ff;
+        .action-btn.whatsapp {
+            background: linear-gradient(135deg, #20a879, #168a67);
+            color: white;
+            box-shadow: 0 6px 20px rgba(32, 168, 121, 0.18);
+        }
+        .action-btn.whatsapp:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+        .action-btn.qr {
+            background: var(--color-surface-raised);
+            color: var(--color-accent-bright);
+            border-color: var(--color-accent);
+        }
+        .action-btn.qr:hover {
+            background: rgba(91, 140, 255, 0.1);
+            border-color: var(--color-accent-bright);
+            transform: translateY(-2px);
+        }
+        .action-btn.toggle {
+            background: var(--color-surface-raised);
+            color: var(--color-warning);
+            border-color: var(--color-warning);
+        }
+        .action-btn.toggle:hover {
+            background: rgba(243, 189, 98, 0.1);
+            transform: translateY(-2px);
+        }
+        .action-btn.delete {
+            background: var(--color-surface-raised);
+            color: #ff4d6a;
+            border-color: #ff4d6a;
+        }
+        .action-btn.delete:hover {
+            background: rgba(255, 77, 106, 0.1);
+            transform: translateY(-2px);
+        }
+        .empty-state {
             text-align: center;
-            padding: 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.95rem;
+            padding: 60px 20px;
+            color: var(--color-muted);
+        }
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            display: block;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 600px) {
+            .order-card {
+                width: 100%;
+            }
+            .stat-item {
+                min-width: 100px;
+                padding: 12px 16px;
+            }
         }
     </style>
 </head>
 <body>
-    <div style="width: 100%; padding: 20px;">
+    <div class="admin-container">
         <div class="admin-header">
-            <h1>Welcome Back, Kenzy 👩‍💻</h1>
-            <p>This is your private control room. All new customer orders will appear here.</p>
+            <h1>لوحة التحكم - Smart Tags 🎛️</h1>
+            <p>جميع طلبات العملاء تظهر هنا مرتبة: غير المكتملة أولاً، ثم المكتملة</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value">{{ orders|selectattr('is_completed', 'equalto', false)|list|length }}</div>
+                <div class="stat-label">قيد التنفيذ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ orders|selectattr('is_completed', 'equalto', true)|list|length }}</div>
+                <div class="stat-label">مكتملة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">{{ orders|length }}</div>
+                <div class="stat-label">إجمالي الطلبات</div>
+            </div>
         </div>
 
         <div class="orders-grid">
             {% for order in orders %}
-            <div class="order-card">
-                <h3>Order #{{ order[0] }}</h3>
-                <div class="order-info">
-                    <p><span>Name:</span> {{ order[2] }}</p>
-                    <p><span>Phone:</span> {{ order[3] }}</p>
-                    <p><span>WhatsApp:</span> {{ order[4] }}</p>
+            <div class="order-card {% if order.is_completed %}completed{% endif %}">
+                <div class="order-header">
+                    <h3>طلب #{{ order.id }}</h3>
+                    <span class="status-badge {% if order.is_completed %}completed{% else %}pending{% endif %}">
+                        {% if order.is_completed %}✅ مكتمل{% else %}⏳ قيد التنفيذ{% endif %}
+                    </span>
                 </div>
-                
+
+                <div class="order-info">
+                    <p><span>الاسم:</span> {{ order.name }}</p>
+                    <p><span>التليفون:</span> {{ order.phone }}</p>
+                    <p><span>الواتساب:</span> <a href="https://wa.me/{{ order.whatsapp }}" target="_blank" class="wa-link">{{ order.whatsapp }}</a></p>
+                    <p><span>إخفاء الرقم:</span> {% if order.hide_number %}نعم{% else %}لا{% endif %}</p>
+                    <p><span>تفعيل الموقع:</span> {% if order.enable_location %}نعم{% else %}لا{% endif %}</p>
+                    <p><span>تاريخ الإنشاء:</span> {{ order.created_at }}</p>
+                </div>
+
                 <div class="admin-actions">
-                    <!-- WhatsApp Confirmation Button (English & Arabic) -->
-                    <a href="https://wa.me/{{ order[4] }}?text=Hello {{ order[2] }}! Thank you for ordering a Smart Tag. Your order has been successfully received 🎉. Please send your shipping address details, and your order will arrive within 5 business days.%0A%0Aأهلاً يا {{ order[2] }}! شكراً لطلبك Smart Tag، تم استلام الأوردر بنجاح 🎉. يرجى إرسال عنوان الشحن بالتفصيل، الأوردر هيوصلك في خلال 5 أيام عمل إن شاء الله." target="_blank" class="magic-wa-btn">
-                        Confirm Order via WA 💬
+                    <!-- WhatsApp Confirmation Button -->
+                    <a href="https://wa.me/{{ order.whatsapp }}?text=أهلاً%20يا%20{{ order.name }}!%20شكراً%20لطلبك%20Smart%20Tag،%20تم%20استلام%20الأوردر%20بنجاح%20🎉.%20يرجى%20إرسال%20عنوان%20الشحن%20بالتفصيل،%20الأوردر%20هيوصلك%20في%20خلال%205%20أيام%20عمل%20إن%20شاء%20الله." target="_blank" class="action-btn whatsapp">
+                        💬 تأكيد الطلب عبر واتساب
                     </a>
-                    
+
                     <!-- View QR Code Button -->
-                    <a href="/static/qrcodes/{{ order[1] }}.png" target="_blank" class="download-qr-btn">
-                    View QR for Printing 🖨️
+                    <a href="/static/qrcodes/{{ order.user_id }}.png" target="_blank" class="action-btn qr">
+                        🖨️ عرض QR للطباعة
+                    </a>
+
+                    <!-- Toggle Complete Button -->
+                    <a href="/toggle_complete/{{ order.id }}" class="action-btn toggle">
+                        {% if order.is_completed %}🔄 إعادة فتح{% else %}✅ تعليم كمكتمل{% endif %}
+                    </a>
+
+                    <!-- Delete Button -->
+                    <a href="/delete_order/{{ order.id }}" class="action-btn delete" onclick="return confirm('هل أنت متأكد من حذف هذا الطلب؟ سيتم حذف رمز QR أيضاً.')">
+                        🗑️ حذف الطلب
                     </a>
                 </div>
             </div>
             {% else %}
-            <p style="text-align: center; color: #ff2a75; font-size: 1.1rem;">No orders yet. Share your website link to start receiving requests!</p>
+            <div class="empty-state">
+                <span class="empty-state-icon">📭</span>
+                <h2>لا توجد طلبات بعد</h2>
+                <p>شارك رابط موقعك لبدء استقبال الطلبات!</p>
+                <a href="/" class="btn cta-btn" style="margin-top: 20px; display: inline-block;">العودة للرئيسية</a>
+            </div>
             {% endfor %}
         </div>
     </div>

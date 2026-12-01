@@ -3,40 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل بيانات الـ QR Code - Smart Tags</title>
     <link rel="stylesheet" href="/static/style.css">
-    <title>تسجيل بيانات الـ QR Code</title>
+    <style>
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-header h2 {
+            margin-bottom: 8px;
+        }
+        .form-header p {
+            color: var(--color-muted);
+            margin-bottom: 0;
+        }
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+        .flash-message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .flash-message.error {
+            background: rgba(255, 77, 106, 0.15);
+            border: 1px solid rgba(255, 77, 106, 0.3);
+            color: #ff4d6a;
+        }
+        .flash-message.success {
+            background: rgba(53, 201, 154, 0.15);
+            border: 1px solid rgba(53, 201, 154, 0.3);
+            color: var(--color-green);
+        }
+        .features-preview {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--color-surface-raised);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            text-align: right;
+        }
+        .features-preview h3 {
+            color: var(--color-accent-bright);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--color-muted);
+            font-size: 0.9rem;
+        }
+        .feature-item .icon {
+            flex: 0 0 24px;
+            color: var(--color-green);
+        }
+    </style>
 </head>
 <body>
     <div class="form-container">
-        <h2>أهلاً بيك! احمي ممتلكاتك دلوقتي</h2>
-        
-        <!-- البيانات هتروح للرابط ده في البايثون -->
-        <form action="/generate_qr" method="POST">
-            
-            <label>الاسم (أو اسم مستعار):</label>
-            <input type="text" name="name" placeholder="مثال: كينزي محمد" required>
-            
-            <label>رقم التليفون الأساسي:</label>
-            <input type="tel" name="phone" placeholder="01xxxxxxxxx" required>
-            
-            <label>رقم الواتساب (لاستلام التنبيهات):</label>
-            <input type="tel" name="whatsapp" placeholder="01xxxxxxxxx" required>
+        <div class="form-header">
+            <h2>أهلاً بيك! احمي ممتلكاتك دلوقتي 🛡️</h2>
+            <p>سجل بياناتك واحصل على QR Code ذكي يسترجع حاجتك لو ضاعت</p>
+        </div>
 
-            <!-- اختيارات الخصوصية اللي تناقشنا فيها -->
+        <!-- Flash Messages -->
+        <div class="flash-messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <form action="/generate_qr" method="POST" novalidate>
+            <label>الاسم (أو اسم مستعار):</label>
+            <input type="text" name="name" placeholder="مثال: كينزي محمد" required autocomplete="name">
+
+            <label>رقم التليفون الأساسي:</label>
+            <input type="tel" name="phone" placeholder="01xxxxxxxxx" required autocomplete="tel">
+
+            <label>رقم الواتساب (لاستلام التنبيهات):</label>
+            <input type="tel" name="whatsapp" placeholder="01xxxxxxxxx" required autocomplete="tel">
+
+            <!-- خيارات الخصوصية -->
             <div class="options">
                 <label>
                     <input type="checkbox" name="hide_number">
-                    إخفاء رقمي (المكتشف مش هيشوف رقمك، وهيبعتلك رسالة هتوصلك من سيستم الموقع على واتساب)
+                    <span>إخفاء رقمي (المكتشف مش هيشوف رقمك، وهيبعتلك رسالة هتوصلك من سيستم الموقع على واتساب)</span>
                 </label>
                 <br><br>
                 <label>
                     <input type="checkbox" name="enable_location" checked>
-                    تفعيل "تنبيه بالمكان" (لو حد عمل سكان للـ QR، هيبعتلك لوكيشن على الواتساب)
+                    <span>تفعيل "تنبيه بالمكان" (لو حد عمل سكان للـ QR، هيبعتلك لوكيشن على الواتساب)</span>
                 </label>
             </div>
 
-            <button type="submit">إنشاء الـ QR الخاص بيا</button>
+            <button type="submit">إنشاء الـ QR الخاص بيا 🚀</button>
         </form>
+
+        <!-- Features Preview -->
+        <div class="features-preview">
+            <h3>✨ مميزات الكود الذكي:</h3>
+            <div class="feature-list">
+                <div class="feature-item"><span class="icon">🔒</span> خصوصية تامة - رقمك مش بيظهر للمكتشف</div>
+                <div class="feature-item"><span class="icon">📍</span> تنبيه بالمكان - تعرف فين حاجتك بالظبط</div>
+                <div class="feature-item"><span class="icon">💬</span> تواصل آمن - الرسائل توصل على واتسابك مباشر</div>
+                <div class="feature-item"><span class="icon">📱</span> يعمل على أي موبايل - مفيش تطبيق مطلوب</div>
+            </div>
+        </div>
     </div>
 </body>
 </html>
